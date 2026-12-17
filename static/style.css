@@ -1,0 +1,129 @@
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 340px;
+}
+
+h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 0.7rem;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #f87171;
+    padding: 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.switch a {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* --- Secure Page Theme (Green) --- */
+body.secure {
+    background-color: #f0fdf4;
+}
+body.secure .card {
+    border: 2px solid #16a34a;
+}
+body.secure h2 {
+    color: #15803d;
+}
+body.secure button {
+    background-color: #16a34a;
+}
+body.secure button:hover {
+    background-color: #15803d;
+}
+body.secure .switch a {
+    color: #e11d48;
+}
+
+/* --- Weak Page Theme (Red) --- */
+body.weak {
+    background-color: #fff1f2;
+}
+body.weak .card {
+    border: 2px solid #e11d48;
+}
+body.weak h2 {
+    color: #be123c;
+}
+body.weak button {
+    background-color: #e11d48;
+}
+body.weak button:hover {
+    background-color: #be123c;
+}
+body.weak .alert-error {
+    color: #7f1d1d;
+    font-family: monospace;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+body.weak .switch a {
+    color: #16a34a;
+}

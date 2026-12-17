@@ -1,0 +1,14 @@
+2026-12-17 14:14:35,317 | WARNING | IP: system | Test log message
+2026-12-17 14:17:50,400 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /favicon.ico
+2026-12-17 14:17:56,924 | WARNING | IP: 127.0.0.1 | Code 401 | Invalid username or password.
+2026-12-17 14:18:22,797 | WARNING | IP: 127.0.0.1 | Code 400 | Username and password are required.
+2026-12-17 14:19:11,220 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /does-not-exist
+2026-12-17 14:22:59,908 | WARNING | IP: 127.0.0.1 | Code 400 | Username and password are required.
+2026-12-17 14:23:23,916 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 14:29:51,701 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /weak_login
+2026-12-17 14:30:52,956 | WARNING | IP: 127.0.0.1 | Code 400 | Username and password are required.
+2026-12-17 14:31:00,919 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 14:32:47,888 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /weak-login
+2026-12-17 14:36:15,490 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /weak_login
+2026-12-17 14:39:10,893 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /favicon.ico
+2026-12-17 14:41:06,449 | WARNING | IP: 127.0.0.1 | Code 400 | Username and password are required.
