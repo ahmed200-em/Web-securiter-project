@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weak Security Login</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="weak">
@@ -12,7 +13,12 @@
 
         {% if error %}
             <!-- UNSAFE: | safe disables HTML escaping (XSS vulnerability) -->
-            <div class="alert-error">{{ error | safe }}</div>
+            <div class="alert-error" role="alert">{{ error | safe }}</div>
+        {% endif %}
+
+        {% if success %}
+            <!-- UNSAFE: | safe disables HTML escaping (XSS vulnerability) -->
+            <div class="alert-success" role="status">{{ success | safe }}</div>
         {% endif %}
 
         <form method="POST" action="/weak-login">
@@ -28,6 +34,29 @@
 
             <button type="submit">Sign In (Unsafe)</button>
         </form>
+
+        {% if users %}
+            <div class="user-list">
+                <h3>Registered accounts (stored in plaintext)</h3>
+                <ul>
+                    {% for user in users %}
+                        <!-- UNSAFE: stored usernames/passwords rendered with | safe (stored XSS) -->
+                        <li><strong>{{ user['username'] | safe }}</strong> — {{ user['password'] | safe }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <details class="hint">
+            <summary>Try an attack (intentionally vulnerable)</summary>
+            <p><strong>SQL injection:</strong> username <code>admin' --</code> with any password, or <code>' OR '1'='1' --</code>.</p>
+            <p><strong>Reflected XSS:</strong> username <code>&lt;script&gt;alert("XSS")&lt;/script&gt;</code>.</p>
+            <p><strong>Stored XSS:</strong> register a username such as <code>&lt;script&gt;alert("XSS")&lt;/script&gt;</code> on the weak sign-up page, then reload this page.</p>
+        </details>
+
+        <div class="switch">
+            Don't have an account? <a href="/weak-register">Weak Sign Up</a>
+        </div>
 
         <div class="switch">
             <a href="/login">Switch to Secure Login →</a>

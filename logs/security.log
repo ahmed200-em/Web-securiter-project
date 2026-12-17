@@ -12,3 +12,22 @@
 2026-12-17 14:36:15,490 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /weak_login
 2026-12-17 14:39:10,893 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /favicon.ico
 2026-12-17 14:41:06,449 | WARNING | IP: 127.0.0.1 | Code 400 | Username and password are required.
+2026-12-17 15:51:37,506 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 15:52:13,695 | WARNING | IP: 127.0.0.1 | Code 404 | Attempted access to /favicon.ico
+2026-12-17 17:31:17,149 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 17:31:17,164 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 17:31:17,195 | WARNING | IP: 127.0.0.1 | Code 400 | Username must be 3-20 characters and contain only letters, numbers or underscores.
+2026-12-17 17:31:32,664 | WARNING | IP: 127.0.0.1 | Code 401 | Please sign in to access the dashboard.
+2026-12-17 17:31:32,983 | WARNING | IP: 127.0.0.1 | Code 201 | New secure account created: new_user
+2026-12-17 17:31:33,336 | WARNING | IP: 127.0.0.1 | Code 409 | That username is already taken.
+2026-12-17 17:31:33,344 | WARNING | IP: 127.0.0.1 | Code 400 | Passwords do not match.
+2026-12-17 17:31:33,346 | WARNING | IP: 127.0.0.1 | Code 400 | Password must be at least 8 characters long.
+2026-12-17 17:31:33,348 | WARNING | IP: 127.0.0.1 | Code 400 | Username must be 3-20 characters and contain only letters, numbers or underscores.
+2026-12-17 17:31:33,621 | WARNING | IP: 127.0.0.1 | Code 401 | Invalid username or password.
+2026-12-17 17:31:33,906 | WARNING | IP: 127.0.0.1 | Code 401 | Please sign in to access the dashboard.
+2026-12-17 18:28:00,075 | WARNING | IP: 127.0.0.1 | Code 400 | Passwords do not match.
+2026-12-17 18:28:12,546 | WARNING | IP: 127.0.0.1 | Code 201 | New secure account created: Ahmed
+2026-12-17 19:18:23,057 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 20:10:54,799 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 20:30:07,348 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.
+2026-12-17 20:30:18,442 | WARNING | IP: 127.0.0.1 | Code 400 | Suspicious characters detected in input.

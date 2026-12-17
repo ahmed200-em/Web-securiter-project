@@ -1,10 +1,18 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: system-ui, -apple-system, sans-serif;
+    color: #1f2937;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
+    padding: 2rem 1rem;
 }
 
 .card {
@@ -13,7 +21,7 @@ body {
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     width: 100%;
-    max-width: 340px;
+    max-width: 400px;
 }
 
 h2 {
@@ -35,9 +43,18 @@ label {
 input {
     width: 100%;
     padding: 0.6rem;
+    font-size: 1rem;
+    font-family: inherit;
     border: 1px solid #d1d5db;
     border-radius: 4px;
-    box-sizing: border-box;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 button {
@@ -47,27 +64,42 @@ button {
     border: none;
     border-radius: 4px;
     font-size: 1rem;
+    font-family: inherit;
     cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(0, 0, 0, 0.25);
+    outline-offset: 2px;
+}
+
+.alert-error,
+.alert-success {
+    padding: 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
 }
 
 .alert-error {
     background-color: #fee2e2;
     color: #991b1b;
     border: 1px solid #f87171;
-    padding: 0.7rem;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
 }
 
 .alert-success {
     background-color: #dcfce7;
     color: #166534;
     border: 1px solid #86efac;
-    padding: 0.7rem;
-    border-radius: 4px;
-    margin-bottom: 1rem;
+}
+
+.note {
     font-size: 0.9rem;
+    line-height: 1.5;
+    color: #374151;
+    margin: 0 0 1.25rem;
 }
 
 .switch {
@@ -79,6 +111,66 @@ button {
 .switch a {
     text-decoration: none;
     font-weight: 500;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+.user-list {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.85rem;
+}
+
+.user-list h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #6b7280;
+}
+
+.user-list ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    max-height: 10rem;
+    overflow-y: auto;
+}
+
+.user-list li {
+    margin-bottom: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.hint {
+    margin-top: 1.25rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px dashed #d1d5db;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    background: #f9fafb;
+    color: #4b5563;
+}
+
+.hint summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.hint p {
+    margin: 0.5rem 0 0;
+}
+
+.hint code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.78rem;
+    background: #e5e7eb;
+    padding: 0.1rem 0.25rem;
+    border-radius: 3px;
+    overflow-wrap: anywhere;
 }
 
 /* --- Secure Page Theme (Green) --- */
@@ -96,6 +188,10 @@ body.secure button {
 }
 body.secure button:hover {
     background-color: #15803d;
+}
+body.secure input:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
 }
 body.secure .switch a {
     color: #e11d48;
@@ -117,12 +213,18 @@ body.weak button {
 body.weak button:hover {
     background-color: #be123c;
 }
+body.weak input:focus {
+    border-color: #e11d48;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+}
 body.weak .alert-error {
     color: #7f1d1d;
-    font-family: monospace;
+    font-family: ui-monospace, Consolas, monospace;
     font-size: 0.8rem;
     white-space: pre-wrap;
     overflow-x: auto;
+    max-height: 18rem;
+    overflow-y: auto;
 }
 body.weak .switch a {
     color: #16a34a;

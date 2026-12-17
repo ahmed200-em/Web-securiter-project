@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Dashboard</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="secure">
+    <div class="card">
+        <h2>🔒 Secure Dashboard</h2>
+
+        <div class="alert-success" role="status">
+            Login successful! Welcome, {{ username }}.
+        </div>
+
+        <p class="note">
+            You are signed in with a server-side session. Your credentials were checked
+            with a parameterized SQL query and a salted password hash.
+        </p>
+
+        <form method="POST" action="/logout">
+            <button type="submit">Sign Out</button>
+        </form>
+
+        <div class="switch">
+            <a href="/weak-login">← Compare with Weak Login</a>
+        </div>
+    </div>
+</body>
+</html>

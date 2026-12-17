@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weak Security Sign Up</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="weak">
+    <div class="card">
+        <h2>⚠️ Weak Sign Up</h2>
+
+        {% if error %}
+            <!-- UNSAFE: | safe disables HTML escaping (XSS vulnerability) -->
+            <div class="alert-error" role="alert">{{ error | safe }}</div>
+        {% endif %}
+
+        <form method="POST" action="/weak-register">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Any input accepted"
+                       value="{{ username | safe }}">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Stored in plaintext">
+            </div>
+
+            <button type="submit">Create Account (Unsafe)</button>
+        </form>
+
+        <details class="hint">
+            <summary>Vulnerabilities on this form</summary>
+            <p>No validation, plaintext passwords, and raw SQL interpolation — SQL injection works here too, e.g. username <code>x', 'y') --</code>.</p>
+            <p>Usernames are stored and later rendered unescaped on the weak login page (stored XSS).</p>
+        </details>
+
+        <div class="switch">
+            Already have an account? <a href="/weak-login">Weak Sign In</a>
+        </div>
+
+        <div class="switch">
+            <a href="/register">Switch to Secure Sign Up →</a>
+        </div>
+    </div>
+</body>
+</html>

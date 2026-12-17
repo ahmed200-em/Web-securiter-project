@@ -18,3 +18,8 @@ class UnauthorizedError(AppSecurityError):
 class ForbiddenError(AppSecurityError):
     def __init__(self, message="You do not have permission to access this resource."):
         super().__init__(message, status_code=403)
+
+
+class ConflictError(AppSecurityError):
+    def __init__(self, message="This resource already exists."):
+        super().__init__(message, status_code=409)
